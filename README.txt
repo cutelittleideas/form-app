@@ -1,11 +1,14 @@
-FORM. — Your training space
+FORM. V4 — Personal training journal
 
-INSTALL ON IPHONE (free GitHub Pages hosting)
-1. Extract the ZIP. Create a new repository on GitHub (for free Pages, a public repository is typically required).
-2. Upload index.html, manifest.webmanifest, sw.js, icon.png and icon-512.png to the repository root. Do not upload a personal backup or journal photos.
-3. In repository Settings > Pages, choose Deploy from a branch, main, / (root), then Save.
-4. When GitHub supplies your Pages URL, open it in Safari on your iPhone. Share > Add to Home Screen. Open it once while online to prepare offline use.
+UPDATE: Back up your data inside the existing app (Settings > Data & privacy). Upload index.html and sw.js to the ROOT of your existing GitHub Pages repository and commit. No new repository required. Once deployed, close and reopen the web app. The original local-storage key is unchanged. V1/V2 backups remain supported. Older intensity and emotion data is retained internally but no longer displayed; attendance uses one accent colour.
 
-For a desktop preview, open index.html in a web browser. Browser restrictions on local files can affect storage; use the hosted URL for regular use.
+FRESH INSTALL: Upload all files to the root of a public repository and enable Pages from main / (root). Open the deployed URL in Safari, then Add to Home Screen. All journal data is local to this browser; export backups before clearing browser storage or changing devices.
 
-Data: entries, photos, schedules, habits and trackers are stored in your browser's local storage, not uploaded to GitHub. Photos are compressed and browser storage is limited. Export a backup through Home > Data & Privacy. Clearing website data, changing browsers or moving to a new URL may remove or separate saved data. Keep backups private. Step count is entered manually. Weekly journal prompts appear inside the app, not as push notifications. Food & energy is a qualitative check-in, not a calorie counter.
+Calendar: Tap to highlight or view; double tap to remove; hold to open day details. Journal links open the original entry. Configure Week A and optional Week B in Weekly routine. Use the anchor date to choose which week is A. Individual date plans override weekly defaults.
+Strength: Record individual exercises or grouped sessions, with past weights, sets, reps, notes and history charts. No automatic training prescriptions.
+Themes: Tap the top-right ellipsis for preset or custom palettes.
+Apple Health: Manual step-total entry only. Direct HealthKit sync is not available in this web app.
+
+Tested with simulated browser storage and Chromium mobile viewport, not a physical iPhone. No accounts or analytics. Service worker cache version: form-v4.
+
+V4: Calendar ignores empty legacy overrides and attendance no longer saves a plan. To remove an old nonempty override, edit the date and clear Override muscle group. Daily counters and date navigation update in place. Nutrition is a meal log without calorie or macro totals. Five local font stacks in Settings.
