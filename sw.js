@@ -1,6 +1,6 @@
-// FORM. V7.2 offline reliability update.
+// FORM. V7.3 offline reliability update.
 // Change the release ID whenever the app files change.
-const CACHE = 'form-v7.2-offline-1';
+const CACHE = 'form-v7.3-offline-1';
 const BASE = new URL(self.registration.scope);
 const url = name => new URL(name, BASE).href;
 const ENTRY = url('index.html');
