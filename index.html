@@ -23,6 +23,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 .modal.journal-editor{max-height:min(88dvh,calc(var(--journal-vh,100dvh) - 24px));overscroll-behavior:contain;scroll-padding-block:20px;}
 .modal.journal-editor.keyboard-open{position:fixed;inset:var(--journal-top,12px) 0 auto;margin:0 auto;max-height:calc(var(--journal-vh,100dvh) - 24px);}
 .journal-editor textarea{min-height:150px;scroll-margin-block:20px}.draft-status{font-size:12px;color:var(--muted);margin:6px 0 12px;min-height:18px}.draft-card{margin:12px 0}.draft-card .row{flex-wrap:wrap}
+
+/* V7.5: navigation in the app shell, not a fixed viewport layer. */
+html { height:100%; overflow:hidden; overscroll-behavior:none; }
+body { height:100%; height:100dvh; display:flex; flex-direction:column; overflow:hidden; overscroll-behavior:none; }
+.wrap { flex:1 1 0; min-height:0; width:100%; margin:0 auto; overflow-y:auto; overflow-x:hidden; overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; padding-bottom:35px; }
+.nav { position:relative; inset:auto; flex:0 0 auto; width:100%; }
 </style></head><body class="launching">
 <div class="splash" aria-hidden="true"><div><div class="logo">FORM.</div><div class="caption">Discipline with purpose</div></div></div><main id="app" class="wrap"></main><nav class="nav" aria-label="Main navigation"><div class="navinner" id="nav"></div></nav><dialog id="dialog" class="modal"></dialog><div id="toast" class="toast" role="status"></div>
 <script>
@@ -40,7 +46,7 @@ const icons={schedule:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d=
 function nav(){const active=['why','habits','progress','notes','strength'].includes(page)?'home':page;$('#nav').innerHTML=[['schedule','Schedule'],['home','Home'],['daily','Daily']].map(([p,t])=>`<button class="tab ${p} ${p===active?'active':''}" data-go="${p}" ${p===active?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p]}</svg>${t}</button>`).join('')}
 function header(){return `<header class="top"><button class="brand" data-go="home" aria-label="FORM home">FORM.</button><div class="row">${page==='home'?`<button type="button" class="backup-shortcut" data-action="data" aria-label="Save or restore your data"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Save data</button>`:`<span class="date">${esc(pretty(today(),{weekday:'short',day:'numeric',month:'short'}))}</span>`}<button class="settingsbtn" data-action="settings" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></header>`}
 function head(k,t,d=''){return `<div class="pagehead enter">${['why','habits','progress','notes','strength'].includes(page)?'<button class="back" data-go="home"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Home</button>':''}<div class="eyebrow" style="margin-bottom:12px">${esc(k)}</div><h1>${esc(t)}</h1>${d?`<p class="muted">${esc(d)}</p>`:''}</div>`}
-function go(p){page=p;render();window.scrollTo({top:0,behavior:'instant'})}
+function go(p){page=p;render();app.scrollTo({top:0,behavior:'instant'})}
 function render(){nav();let html='';if(page==='home')html=home();if(page==='why')html=why();if(page==='habits')html=habits();if(page==='progress')html=progress();if(page==='notes')html=notes();if(page==='schedule')html=schedule();if(page==='daily')html=daily();if(page==='strength')html=strength();applyTheme();app.innerHTML=header()+html;if(page==='daily')refreshDaily()}
 const DEFAULT_GREETINGS = [
   "Are you\nready?",
